@@ -1,0 +1,320 @@
+.appShell {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+}
+
+.appMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.controlPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  border: none;
+  border-bottom: 1px solid #e0e0e0;
+  border-radius: 0;
+  background: #f5f5f5;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+.controlPanel__group {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.controlPanel__group--input {
+  flex: 1;
+}
+
+.controlPanel__inputRow {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.controlPanel__input {
+  flex: 1;
+  min-width: 120px;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #333;
+  padding: 8px 12px;
+  outline: none;
+  font-size: 14px;
+}
+
+.controlPanel__input::placeholder {
+  color: #999;
+}
+
+.controlPanel__input:focus {
+  border-color: #0066cc;
+  box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.2);
+}
+
+.controlPanel__group--buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.controlPanel__group--status {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.primaryAction,
+.secondaryAction,
+.dangerAction {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.primaryAction {
+  color: #ffffff;
+  background: #0066cc;
+  border-color: #0052a3;
+}
+
+.primaryAction:hover {
+  background: #0052a3;
+}
+
+.secondaryAction {
+  color: #333;
+  background: #ffffff;
+  border-color: #ccc;
+}
+
+.secondaryAction:hover {
+  background: #f0f0f0;
+}
+
+.secondaryAction--active {
+  background: #e0e8ff;
+  border-color: #0066cc;
+  color: #0066cc;
+}
+
+.dangerAction {
+  color: #cc0000;
+  background: #fff5f5;
+  border-color: #ffcccc;
+}
+
+.dangerAction:hover {
+  background: #ffebeb;
+}
+
+.statusCard {
+  padding: 0;
+  background: none;
+  border: none;
+  display: inline;
+}
+
+.statusCard__label {
+  display: none;
+}
+
+.statusCard__value {
+  display: inline;
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+  font-weight: 600;
+}
+
+.canvasSection {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0;
+  overflow: hidden;
+}
+
+.canvasFrame {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border: none;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.connectionLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.connectionLayer__line {
+  color: #0066cc;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.connectionLayer__line--directed {
+  color: #0052a3;
+}
+
+.bubbleLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.bubbleNode {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 76px;
+  height: 76px;
+}
+
+.bubbleNode--selected .bubbleNode__bubble {
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 0 4px #0066cc,
+    0 8px 12px rgba(0, 0, 0, 0.15);
+}
+
+.bubbleNode__bubble {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  color: white;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    filter 140ms ease;
+}
+
+.bubbleNode__bubble--connectionMode {
+  cursor: pointer;
+}
+
+.bubbleNode__bubble:hover {
+  filter: brightness(1.05);
+}
+
+.bubbleNode__bubble:active {
+  cursor: grabbing;
+}
+
+.bubbleNode--selected .bubbleNode__bubble,
+.bubbleNode__bubble:hover {
+  transform: scale(1.04);
+}
+
+.bubbleNode__delete {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #333;
+  font-size: 1rem;
+  line-height: 1;
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.bubbleNode:hover .bubbleNode__delete,
+.bubbleNode__delete:focus-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.bubbleNode__value {
+  pointer-events: none;
+}
+
+.emptyState {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f9f9f9;
+}
+
+.emptyState__title {
+  display: none;
+}
+
+.emptyState__body {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .controlPanel {
+    grid-template-columns: 1fr;
+  }
+
+  .controlPanel__group--buttons {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .controlPanel {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .controlPanel__group {
+    width: 100%;
+  }
+
+  .controlPanel__inputRow {
+    width: 100%;
+  }
+}
